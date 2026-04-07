@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/styles">
+        <file>oscilla.qss</file>
+    </qresource>
+</RCC>

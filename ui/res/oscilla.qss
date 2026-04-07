@@ -1,0 +1,285 @@
+/* ================================================================
+   OVA Application Stylesheet
+   Cyclic Voltammetry Analysis - Modern Light Theme
+   ================================================================ */
+
+/* ---- Global ---- */
+QMainWindow {
+    background-color: #F5F7FA;
+}
+
+QWidget {
+    font-family: "Microsoft YaHei Light", "微软雅黑 Light";
+    color: #1F2937;
+}
+
+/* ---- Settings Panel (QFrame) ---- */
+QFrame#settingFrame {
+    background-color: #FFFFFF;
+    border-right: 1px solid #E5E7EB;
+    border-radius: 0px;
+}
+
+/* ---- QGroupBox ---- */
+QGroupBox {
+    font-family: "Microsoft YaHei Light", "微软雅黑 Light";
+    font-size: 10pt;
+    font-weight: bold;
+    color: #1F2937;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    margin-top: 10px;
+    padding: 8px 4px 4px 4px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 10px;
+    padding: 0 6px;
+    color: #3B82F6;
+}
+
+/* ---- QLabel ---- */
+QLabel {
+    font-family: "Microsoft YaHei Light", "微软雅黑 Light";
+    font-size: 9pt;
+    color: #374151;
+    background-color: transparent;
+}
+
+/* ---- QLineEdit ---- */
+QLineEdit {
+    font-family: "Microsoft YaHei Light", "微软雅黑 Light";
+    font-size: 9pt;
+    color: #1F2937;
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    border-radius: 3px;
+    padding: 1px 4px;
+}
+
+QLineEdit:focus {
+    border: 1px solid #3B82F6;
+}
+
+QLineEdit:read-only {
+    background-color: #F3F4F6;
+    color: #374151;
+    border: 1px solid #E5E7EB;
+}
+
+QLineEdit:disabled {
+    background-color: #F3F4F6;
+    color: #9CA3AF;
+    border: 1px solid #E5E7EB;
+}
+
+/* ---- QComboBox ---- */
+QComboBox {
+    font-family: "Microsoft YaHei Light", "微软雅黑 Light";
+    font-size: 9pt;
+    color: #1F2937;
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    border-radius: 3px;
+    padding: 1px 4px;
+}
+
+QComboBox:focus {
+    border: 1px solid #3B82F6;
+}
+
+QComboBox:disabled {
+    background-color: #F3F4F6;
+    color: #9CA3AF;
+    border: 1px solid #E5E7EB;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QComboBox::down-arrow {
+    width: 8px;
+    height: 8px;
+}
+
+QComboBox QAbstractItemView {
+    font-family: "Microsoft YaHei Light", "微软雅黑 Light";
+    font-size: 9pt;
+    color: #1F2937;
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    selection-background-color: #3B82F6;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+/* ---- QPushButton ---- */
+QPushButton {
+    font-family: "Microsoft YaHei Light", "微软雅黑 Light";
+    font-size: 9pt;
+    color: #FFFFFF;
+    background-color: #3B82F6;
+    border: none;
+    border-radius: 4px;
+    padding: 3px 8px;
+}
+
+QPushButton:hover {
+    background-color: #2563EB;
+}
+
+QPushButton:pressed {
+    background-color: #1D4ED8;
+}
+
+QPushButton:disabled {
+    background-color: #93C5FD;
+    color: #E5E7EB;
+}
+
+/* Connect/Disconnect button: checked = red (disconnect state) */
+QPushButton#ctrlSerialButton:checked {
+    background-color: #EF4444;
+    color: #FFFFFF;
+}
+
+QPushButton#ctrlSerialButton:checked:hover {
+    background-color: #DC2626;
+}
+
+QPushButton#ctrlSerialButton:checked:pressed {
+    background-color: #B91C1C;
+}
+
+/* Start/Stop button: default green, checked = red (stop state) */
+QPushButton#startButton {
+    font-size: 11pt;
+    background-color: #10B981;
+}
+
+QPushButton#startButton:hover {
+    background-color: #059669;
+}
+
+QPushButton#startButton:pressed {
+    background-color: #047857;
+}
+
+QPushButton#startButton:checked {
+    background-color: #EF4444;
+}
+
+QPushButton#startButton:checked:hover {
+    background-color: #DC2626;
+}
+
+QPushButton#startButton:checked:pressed {
+    background-color: #B91C1C;
+}
+
+/* ---- QProgressBar ---- */
+QProgressBar {
+    font-family: "Microsoft YaHei Light", "微软雅黑 Light";
+    font-size: 8pt;
+    color: #1F2937;
+    background-color: #E5E7EB;
+    border: none;
+    border-radius: 4px;
+    text-align: center;
+}
+
+QProgressBar::chunk {
+    border-radius: 4px;
+    background-color: #3B82F6;
+}
+
+/* ---- QSplitter (layout organizers) ---- */
+QSplitter::handle {
+    background-color: transparent;
+}
+
+/* ---- QMenuBar ---- */
+QMenuBar {
+    font-family: "Microsoft YaHei Light", "微软雅黑 Light";
+    font-size: 9pt;
+    color: #1F2937;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 2px;
+}
+
+QMenuBar::item {
+    padding: 4px 10px;
+    background-color: transparent;
+    border-radius: 4px;
+}
+
+QMenuBar::item:selected {
+    background-color: #EFF6FF;
+    color: #3B82F6;
+}
+
+/* ---- QMenu ---- */
+QMenu {
+    font-family: "Microsoft YaHei Light", "微软雅黑 Light";
+    font-size: 9pt;
+    color: #1F2937;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    padding: 4px;
+}
+
+QMenu::item {
+    padding: 6px 24px;
+    border-radius: 4px;
+}
+
+QMenu::item:selected {
+    background-color: #EFF6FF;
+    color: #3B82F6;
+}
+
+/* ---- QStatusBar ---- */
+QStatusBar {
+    font-family: "Microsoft YaHei Light", "微软雅黑 Light";
+    font-size: 8pt;
+    color: #6B7280;
+    background-color: #FFFFFF;
+    border-top: 1px solid #E5E7EB;
+}
+
+/* ---- QToolTip ---- */
+QToolTip {
+    font-family: "Microsoft YaHei Light", "微软雅黑 Light";
+    font-size: 9pt;
+    color: #1F2937;
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    padding: 4px;
+}
+
+/* ---- Scrollbars ---- */
+QScrollBar:vertical {
+    background-color: transparent;
+    width: 8px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #CBD5E1;
+    border-radius: 4px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #94A3B8;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
