@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>MainWindow</class>
- <widget class="QMainWindow" name="MainWindow">
+ <class>OVAMainWindow</class>
+ <widget class="QMainWindow" name="OVAMainWindow">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -12,8 +12,14 @@
   </property>
   <property name="minimumSize">
    <size>
-    <width>800</width>
-    <height>600</height>
+    <width>1024</width>
+    <height>768</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1024</width>
+    <height>769</height>
    </size>
   </property>
   <property name="windowTitle">
@@ -26,7 +32,7 @@
       <item>
        <layout class="QHBoxLayout" name="horizontalLayout">
         <item>
-         <widget class="PlotWidget" name="voltWidget" native="true">
+         <widget class="OPlotWidget" name="voltWidget" native="true">
           <property name="minimumSize">
            <size>
             <width>200</width>
@@ -36,7 +42,7 @@
          </widget>
         </item>
         <item>
-         <widget class="PlotWidget" name="currentWidget" native="true">
+         <widget class="OPlotWidget" name="currentWidget" native="true">
           <property name="minimumSize">
            <size>
             <width>200</width>
@@ -48,7 +54,7 @@
        </layout>
       </item>
       <item>
-       <widget class="PlotWidget" name="resWidget" native="true">
+       <widget class="OPlotWidget" name="resWidget" native="true">
         <property name="minimumSize">
          <size>
           <width>400</width>
@@ -165,9 +171,6 @@
              </property>
             </widget>
             <widget class="QComboBox" name="serialPortComboBox">
-             <property name="editable">
-              <bool>true</bool>
-             </property>
              <property name="minimumSize">
               <size>
                <width>110</width>
@@ -1431,9 +1434,9 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>PlotWidget</class>
+   <class>OPlotWidget</class>
    <extends>QWidget</extends>
-   <header>plot_widget.h</header>
+   <header>oplotwidget.h</header>
   </customwidget>
  </customwidgets>
  <resources/>

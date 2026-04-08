@@ -1,5 +1,5 @@
 <RCC>
     <qresource prefix="/styles">
-        <file>oscilla.qss</file>
+        <file>ova.qss</file>
     </qresource>
 </RCC>

@@ -6,234 +6,234 @@ using Catch::Matchers::WithinAbs;
 
 // ==================== DFT ====================
 
-TEST_CASE("DFT forward transform DC signal", "[dft]") {
-    // All-ones sequence DFT: only bin 0 is nonzero, value = N
-    oscilla::math::DFT<double> d;
+TEST_CASE("dft 正向变换 直流信号", "[dft]") {
+    // 全1序列的DFT: 只有第0个分量非零, 值为N
+    ocean::dft<double> d;
     d.set(4, false);
-    std::complex<double> xn[4] = {{1, 0}, {1, 0}, {1, 0}, {1, 0}};
+    ocean::complex<double> xn[4] = {{1, 0}, {1, 0}, {1, 0}, {1, 0}};
     d.transform(xn);
-    REQUIRE_THAT(xn[0].real(), WithinAbs(4.0, 1e-9));
-    REQUIRE_THAT(xn[0].imag(), WithinAbs(0.0, 1e-9));
-    REQUIRE_THAT(xn[1].real(), WithinAbs(0.0, 1e-9));
-    REQUIRE_THAT(xn[2].real(), WithinAbs(0.0, 1e-9));
-    REQUIRE_THAT(xn[3].real(), WithinAbs(0.0, 1e-9));
+    REQUIRE_THAT(xn[0].Re, WithinAbs(4.0, 1e-9));
+    REQUIRE_THAT(xn[0].Im, WithinAbs(0.0, 1e-9));
+    REQUIRE_THAT(xn[1].Re, WithinAbs(0.0, 1e-9));
+    REQUIRE_THAT(xn[2].Re, WithinAbs(0.0, 1e-9));
+    REQUIRE_THAT(xn[3].Re, WithinAbs(0.0, 1e-9));
 }
 
-TEST_CASE("DFT inverse transform", "[dft]") {
-    // Forward DFT then inverse DFT should recover the original signal
-    oscilla::math::DFT<double> fwd, inv;
+TEST_CASE("dft 逆向变换", "[dft]") {
+    // 先做正向DFT，再做逆向DFT，应该恢复原始信号
+    ocean::dft<double> fwd, inv;
     fwd.set(4, false);
     inv.set(4, true);
 
-    std::complex<double> xn[4] = {{1, 0}, {2, 0}, {3, 0}, {4, 0}};
-    std::complex<double> xk[4];
-    // Forward
+    ocean::complex<double> xn[4] = {{1, 0}, {2, 0}, {3, 0}, {4, 0}};
+    ocean::complex<double> xk[4];
+    // 正向
     for (int i = 0; i < 4; ++i) xk[i] = xn[i];
     fwd.transform(xk);
-    // Inverse
+    // 逆向
     inv.transform(xk);
-    // Verify recovery
+    // 验证恢复
     for (int i = 0; i < 4; ++i) {
-        REQUIRE_THAT(xk[i].real(), WithinAbs(xn[i].real(), 1e-9));
-        REQUIRE_THAT(xk[i].imag(), WithinAbs(0.0, 1e-9));
+        REQUIRE_THAT(xk[i].Re, WithinAbs(xn[i].Re, 1e-9));
+        REQUIRE_THAT(xk[i].Im, WithinAbs(0.0, 1e-9));
     }
 }
 
-TEST_CASE("DFT separate output", "[dft]") {
-    oscilla::math::DFT<double> d;
+TEST_CASE("dft 分离输出", "[dft]") {
+    ocean::dft<double> d;
     d.set(4, false);
-    std::complex<double> xn[4] = {{1, 0}, {0, 0}, {0, 0}, {0, 0}};
-    std::complex<double> xk[4];
+    ocean::complex<double> xn[4] = {{1, 0}, {0, 0}, {0, 0}, {0, 0}};
+    ocean::complex<double> xk[4];
     d.transform(xn, xk);
-    // Impulse DFT should be all ones
+    // 脉冲的DFT应全为1
     for (int i = 0; i < 4; ++i) {
-        REQUIRE_THAT(xk[i].real(), WithinAbs(1.0, 1e-9));
-        REQUIRE_THAT(xk[i].imag(), WithinAbs(0.0, 1e-9));
+        REQUIRE_THAT(xk[i].Re, WithinAbs(1.0, 1e-9));
+        REQUIRE_THAT(xk[i].Im, WithinAbs(0.0, 1e-9));
     }
 }
 
-TEST_CASE("DFT clear", "[dft]") {
-    oscilla::math::DFT<double> d;
+TEST_CASE("dft clear", "[dft]") {
+    ocean::dft<double> d;
     d.set(4);
     d.clear();
-    // Should not crash
+    // 不崩溃即可
 }
 
 // ==================== RDFT ====================
 
-TEST_CASE("RDFT forward transform real signal", "[rdft]") {
-    oscilla::math::RDFT<double> d;
+TEST_CASE("rdft 正向变换 实数信号", "[rdft]") {
+    ocean::rdft<double> d;
     d.set(4);
     double xn[4] = {1, 1, 1, 1};
-    std::complex<double> xk[4];
+    ocean::complex<double> xk[4];
     d.transform(xn, xk);
-    // Bin 0 = 4 (DC)
-    REQUIRE_THAT(xk[0].real(), WithinAbs(4.0, 1e-9));
-    REQUIRE_THAT(xk[0].imag(), WithinAbs(0.0, 1e-9));
+    // 第0个分量 = 4 (直流)
+    REQUIRE_THAT(xk[0].Re, WithinAbs(4.0, 1e-9));
+    REQUIRE_THAT(xk[0].Im, WithinAbs(0.0, 1e-9));
 }
 
 // ==================== FFT ====================
 
-TEST_CASE("FFT forward transform power-of-2", "[fft]") {
-    oscilla::math::FFT<double> f;
+TEST_CASE("fft 正向变换 2的幂", "[fft]") {
+    ocean::fft<double> f;
     f.set(4, false);
-    std::complex<double> xn[4] = {{1, 0}, {1, 0}, {1, 0}, {1, 0}};
+    ocean::complex<double> xn[4] = {{1, 0}, {1, 0}, {1, 0}, {1, 0}};
     f.transform(xn);
-    REQUIRE_THAT(xn[0].real(), WithinAbs(4.0, 1e-9));
-    REQUIRE_THAT(xn[1].real(), WithinAbs(0.0, 1e-9));
-    REQUIRE_THAT(xn[2].real(), WithinAbs(0.0, 1e-9));
-    REQUIRE_THAT(xn[3].real(), WithinAbs(0.0, 1e-9));
+    REQUIRE_THAT(xn[0].Re, WithinAbs(4.0, 1e-9));
+    REQUIRE_THAT(xn[1].Re, WithinAbs(0.0, 1e-9));
+    REQUIRE_THAT(xn[2].Re, WithinAbs(0.0, 1e-9));
+    REQUIRE_THAT(xn[3].Re, WithinAbs(0.0, 1e-9));
 }
 
-TEST_CASE("FFT inverse transform power-of-2", "[fft]") {
-    oscilla::math::FFT<double> fwd, inv;
+TEST_CASE("fft 逆向变换 2的幂", "[fft]") {
+    ocean::fft<double> fwd, inv;
     fwd.set(8, false);
     inv.set(8, true);
 
-    std::complex<double> xn[8] = {{1, 0}, {2, 0}, {3, 0}, {4, 0}, {5, 0}, {6, 0}, {7, 0}, {8, 0}};
-    std::complex<double> saved[8];
+    ocean::complex<double> xn[8] = {{1, 0}, {2, 0}, {3, 0}, {4, 0}, {5, 0}, {6, 0}, {7, 0}, {8, 0}};
+    ocean::complex<double> saved[8];
     for (int i = 0; i < 8; ++i) saved[i] = xn[i];
 
     fwd.transform(xn);
     inv.transform(xn);
 
     for (int i = 0; i < 8; ++i) {
-        REQUIRE_THAT(xn[i].real(), WithinAbs(saved[i].real(), 1e-9));
-        REQUIRE_THAT(xn[i].imag(), WithinAbs(0.0, 1e-9));
+        REQUIRE_THAT(xn[i].Re, WithinAbs(saved[i].Re, 1e-9));
+        REQUIRE_THAT(xn[i].Im, WithinAbs(0.0, 1e-9));
     }
 }
 
-TEST_CASE("FFT non-power-of-2 fallback to DFT", "[fft]") {
-    oscilla::math::FFT<double> f;
+TEST_CASE("fft 非2的幂回退到DFT", "[fft]") {
+    ocean::fft<double> f;
     f.set(3, false);
-    std::complex<double> xn[3] = {{1, 0}, {2, 0}, {3, 0}};
+    ocean::complex<double> xn[3] = {{1, 0}, {2, 0}, {3, 0}};
     f.transform(xn);
-    // Manual DFT verification: X[0] = 1+2+3 = 6
-    REQUIRE_THAT(xn[0].real(), WithinAbs(6.0, 1e-9));
+    // 手动DFT验证: X[0] = 1+2+3 = 6
+    REQUIRE_THAT(xn[0].Re, WithinAbs(6.0, 1e-9));
 }
 
-TEST_CASE("FFT separate output", "[fft]") {
-    oscilla::math::FFT<double> f;
+TEST_CASE("fft 分离输出", "[fft]") {
+    ocean::fft<double> f;
     f.set(4, false);
-    std::complex<double> xn[4] = {{1, 0}, {0, 0}, {0, 0}, {0, 0}};
-    std::complex<double> xk[4];
+    ocean::complex<double> xn[4] = {{1, 0}, {0, 0}, {0, 0}, {0, 0}};
+    ocean::complex<double> xk[4];
     f.transform(xn, xk);
     for (int i = 0; i < 4; ++i) {
-        REQUIRE_THAT(xk[i].real(), WithinAbs(1.0, 1e-9));
-        REQUIRE_THAT(xk[i].imag(), WithinAbs(0.0, 1e-9));
+        REQUIRE_THAT(xk[i].Re, WithinAbs(1.0, 1e-9));
+        REQUIRE_THAT(xk[i].Im, WithinAbs(0.0, 1e-9));
     }
 }
 
-TEST_CASE("FFT clear", "[fft]") {
-    oscilla::math::FFT<double> f;
+TEST_CASE("fft clear", "[fft]") {
+    ocean::fft<double> f;
     f.set(8);
     f.clear();
 }
 
 // ==================== RFFT ====================
 
-TEST_CASE("RFFT forward transform power-of-2", "[rfft]") {
-    oscilla::math::RFFT<double> f;
+TEST_CASE("rfft 正向变换 2的幂", "[rfft]") {
+    ocean::rfft<double> f;
     f.set(4);
     double xn[4] = {1, 1, 1, 1};
-    std::complex<double> xk[4];
+    ocean::complex<double> xk[4];
     f.transform(xn, xk);
-    REQUIRE_THAT(xk[0].real(), WithinAbs(4.0, 1e-8));
+    REQUIRE_THAT(xk[0].Re, WithinAbs(4.0, 1e-8));
 }
 
-TEST_CASE("RFFT sine signal", "[rfft]") {
-    // x[n] = sin(2*pi*n/8), n=0..7 => frequency bin 1 component
-    oscilla::math::RFFT<double> f;
+TEST_CASE("rfft 正弦信号", "[rfft]") {
+    // x[n] = sin(2*pi*n/8), n=0..7 => 频率1分量
+    ocean::rfft<double> f;
     f.set(8);
     double xn[8];
     for (int i = 0; i < 8; ++i)
         xn[i] = std::sin(2.0 * 3.14159265358979323846 * i / 8);
-    std::complex<double> xk[8];
+    ocean::complex<double> xk[8];
     f.transform(xn, xk);
-    // X[0] (DC) should be ~0
-    REQUIRE_THAT(xk[0].real(), WithinAbs(0.0, 1e-8));
-    // |X[1]| should be 4 (single-frequency sine)
-    auto mag1 = std::sqrt(xk[1].real() * xk[1].real() + xk[1].imag() * xk[1].imag());
+    // X[0] (直流) 应约0
+    REQUIRE_THAT(xk[0].Re, WithinAbs(0.0, 1e-8));
+    // |X[1]| 应该是4 (单频正弦)
+    auto mag1 = std::sqrt(xk[1].Re * xk[1].Re + xk[1].Im * xk[1].Im);
     REQUIRE_THAT(mag1, WithinAbs(4.0, 1e-8));
 }
 
-// ==================== Circular Convolution ====================
+// ==================== 循环卷积 ====================
 
-TEST_CASE("CircularConv power-of-2 fast convolution", "[circular_conv]") {
-    oscilla::math::CircularConv<double> cc;
+TEST_CASE("circular_conv 2的幂 快速卷积", "[circular_conv]") {
+    ocean::circular_conv<double> cc;
     cc.set(4);
-    std::complex<double> xn1[4] = {{1, 0}, {2, 0}, {3, 0}, {4, 0}};
-    std::complex<double> xn2[4] = {{1, 0}, {0, 0}, {0, 0}, {0, 0}};
-    std::complex<double> yn[4];
+    ocean::complex<double> xn1[4] = {{1, 0}, {2, 0}, {3, 0}, {4, 0}};
+    ocean::complex<double> xn2[4] = {{1, 0}, {0, 0}, {0, 0}, {0, 0}};
+    ocean::complex<double> yn[4];
     cc.conv(xn1, xn2, yn);
-    // Convolution with impulse should equal itself
+    // 和脉冲卷积应等于自身
     for (int i = 0; i < 4; ++i) {
-        REQUIRE_THAT(yn[i].real(), WithinAbs(xn1[i].real(), 1e-9));
+        REQUIRE_THAT(yn[i].Re, WithinAbs(xn1[i].Re, 1e-9));
     }
 }
 
-TEST_CASE("CircularConv non-power-of-2 brute-force convolution", "[circular_conv]") {
-    oscilla::math::CircularConv<double> cc;
+TEST_CASE("circular_conv 非2的幂 暴力卷积", "[circular_conv]") {
+    ocean::circular_conv<double> cc;
     cc.set(3);
-    std::complex<double> xn1[3] = {{1, 0}, {2, 0}, {3, 0}};
-    std::complex<double> xn2[3] = {{1, 0}, {0, 0}, {0, 0}};
-    std::complex<double> yn[3];
+    ocean::complex<double> xn1[3] = {{1, 0}, {2, 0}, {3, 0}};
+    ocean::complex<double> xn2[3] = {{1, 0}, {0, 0}, {0, 0}};
+    ocean::complex<double> yn[3];
     cc.conv(xn1, xn2, yn);
     for (int i = 0; i < 3; ++i) {
-        REQUIRE_THAT(yn[i].real(), WithinAbs(xn1[i].real(), 1e-9));
+        REQUIRE_THAT(yn[i].Re, WithinAbs(xn1[i].Re, 1e-9));
     }
 }
 
-TEST_CASE("CircularConv clear", "[circular_conv]") {
-    oscilla::math::CircularConv<double> cc;
+TEST_CASE("circular_conv clear", "[circular_conv]") {
+    ocean::circular_conv<double> cc;
     cc.set(4);
     cc.clear();
 }
 
-// ==================== DigitalFilter base class behavior ====================
+// ==================== ODigitalFilter 基类行为 ====================
 
-TEST_CASE("DigitalFilter through ConvFilter base class test", "[dsp]") {
-    // Create a simple FIR filter: y = x (passthrough via filter)
-    // Note: order must be at least 1, otherwise Y window length 0 causes divide-by-zero
-    oscilla::math::ConvFilter<double> f(3, 1, oscilla::math::FilterType::LowPass, 0.0);
-    f.set_a({0});           // no feedback
-    f.set_b({1, 0, 0});    // keep only latest input
+TEST_CASE("ODigitalFilter 通过 OConvFilter 测试基类", "[dsp]") {
+    // 创建一个简单的 FIR 滤波器: y = x (通过滤波器)
+    // 注意: order 至少为 1，否则 Y 窗口长度为 0 会导致除零
+    ocean::OConvFilter<double> f(3, 1, ocean::OFilterType_LowPass, 0.0);
+    f.seta({0});           // 无反馈
+    f.setb({1, 0, 0});    // 只保留最新输入
     f.fill(0.0);
     f.push(5.0);
     auto y = f.get();
     REQUIRE_THAT(y, WithinAbs(5.0, 1e-9));
 }
 
-TEST_CASE("ConvFilter constructor and basic access", "[dsp]") {
-    oscilla::math::ConvFilter<double> f(3, 2, oscilla::math::FilterType::LowPass, 0.0);
+TEST_CASE("OConvFilter 构造和基本操作", "[dsp]") {
+    ocean::OConvFilter<double> f(3, 2, ocean::OFilterType_LowPass, 0.0);
     REQUIRE(f.length() == 3);
     REQUIRE(f.order() == 2);
-    REQUIRE(f.type() == oscilla::math::FilterType::LowPass);
+    REQUIRE(f.type() == ocean::OFilterType_LowPass);
 }
 
-TEST_CASE("ConvFilter set_a/set_b initializer list", "[dsp]") {
-    oscilla::math::ConvFilter<double> f(3, 2, oscilla::math::FilterType::LowPass, 0.0);
-    f.set_a({1.0, 2.0});
-    f.set_b({0.5, 0.3, 0.2});
-    // Should not crash, coefficients set
+TEST_CASE("OConvFilter seta/setb 初始化列表", "[dsp]") {
+    ocean::OConvFilter<double> f(3, 2, ocean::OFilterType_LowPass, 0.0);
+    f.seta({1.0, 2.0});
+    f.setb({0.5, 0.3, 0.2});
+    // 不崩溃，系数已设置
     f.fill(0.0);
     f.push(1.0);
     REQUIRE_NOTHROW(f.get());
 }
 
-TEST_CASE("ConvFilter resize", "[dsp]") {
-    oscilla::math::ConvFilter<double> f(3, 2, oscilla::math::FilterType::LowPass, 0.0);
+TEST_CASE("OConvFilter resize", "[dsp]") {
+    ocean::OConvFilter<double> f(3, 2, ocean::OFilterType_LowPass, 0.0);
     f.resize(5, 3);
     REQUIRE(f.length() == 5);
     REQUIRE(f.order() == 3);
 }
 
-TEST_CASE("ConvFilter fill", "[dsp]") {
-    oscilla::math::ConvFilter<double> f(3, 1, oscilla::math::FilterType::LowPass, 0.0);
-    f.set_a({0});
-    f.set_b({1, 0, 0});
+TEST_CASE("OConvFilter fill", "[dsp]") {
+    ocean::OConvFilter<double> f(3, 1, ocean::OFilterType_LowPass, 0.0);
+    f.seta({0});
+    f.setb({1, 0, 0});
     f.fill(0.0);
     f.push(10.0);
-    // B=[1,0,0], X=[0,0,10], output = 1*10 + 0*0 + 0*0 = 10
+    // B=[1,0,0], X=[0,0,10], 输出 = 1*10 + 0*0 + 0*0 = 10
     REQUIRE_THAT(f.get(), WithinAbs(10.0, 1e-9));
 }
