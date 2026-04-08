@@ -47,7 +47,7 @@ bool SerialManager::open(const QString& portName, int baudRate, int dataBits, in
     serialPort_.setStopBits(static_cast<QSerialPort::StopBits>(stopBits));
     serialPort_.setParity(parity);
 
-    if (!serialPort_.open(QIODevice::ReadOnly)) {
+    if (!serialPort_.open(QIODevice::ReadWrite)) {
         qDebug() << serialPort_.errorString();
         return false;
     }
@@ -75,25 +75,23 @@ void SerialManager::onReadyRead() {
     qDebug() << "[Serial] raw received:" << expr;
 
     switch (recvState_) {
-        case 0: // waiting for '@'
-            if (expr.contains('@')) {
-                recvBuffer_ = '@' + expr.split('@').last();
-                recvState_ = 1;
-            } else {
-                qDebug() << "[Serial] discarded (no '@'):" << expr;
-            }
-            break;
-        case 1: // accumulating until '#'
-            recvBuffer_ += expr;
-            if (expr.contains('@')) {
-                recvBuffer_.back() = '#';
-                parseProtocol(recvBuffer_);
-                recvBuffer_.clear();
-                recvBuffer_ += '@';
-            }
-            break;
-        default:
-            break;
+    case 0: // waiting for '@'
+        if (expr.contains('@')) {
+            recvBuffer_ = '@' + expr.split('@').last();
+            recvState_ = 1;
+        }
+        break;
+    case 1: // accumulating until next '@'
+        recvBuffer_ += expr;
+        if (expr.contains('@')) {
+            recvBuffer_.back() = '#';
+            parseProtocol(recvBuffer_);
+            recvBuffer_.clear();
+            recvState_ = 0;
+        }
+        break;
+    default:
+        break;
     }
 }
 

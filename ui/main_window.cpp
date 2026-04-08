@@ -85,6 +85,14 @@ MainWindow::~MainWindow() {
 // -- SerialManager signal handlers -------------------------------------------
 
 void MainWindow::onDataReceived(double volt, double current) {
+    if (elapsedTimerState == TIMER_STOPPED) {
+        elapsedTimer.start();
+        elapsedTimerOffset = 0;
+        elapsedTimerState = TIMER_RUNNING;
+    } else if (elapsedTimerState == TIMER_PAUSED) {
+        elapsedTimer.restart();
+        elapsedTimerState = TIMER_RUNNING;
+    }
     pushData(volt, current);
 }
 
@@ -101,8 +109,13 @@ void MainWindow::onPortsChanged(const QStringList& ports) {
     QString current = ui->serialPortComboBox->currentText();
     ui->serialPortComboBox->clear();
     ui->serialPortComboBox->addItems(ports);
-    if (!current.isEmpty() && ui->serialPortComboBox->findText(current) != -1)
-        ui->serialPortComboBox->setCurrentText(current);
+    if (!current.isEmpty()) {
+        int idx = ui->serialPortComboBox->findText(current);
+        if (idx != -1)
+            ui->serialPortComboBox->setCurrentIndex(idx);
+        else if (ui->serialPortComboBox->isEditable())
+            ui->serialPortComboBox->setEditText(current);
+    }
 }
 
 void MainWindow::onPortError(const QString& /*errorString*/) {

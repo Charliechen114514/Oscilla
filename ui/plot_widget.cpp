@@ -171,10 +171,16 @@ void PlotWidget::updateAxis() {
     xMax = qMin(xMax, this->xMax);
     yMin = qMax(yMin, this->yMin);
     yMax = qMin(yMax, this->yMax);
-    xMin -= MARKER_SIZE * (xMax - xMin) / cview->width();
-    xMax += MARKER_SIZE * (xMax - xMin) / cview->width();
-    yMin -= MARKER_SIZE * (yMax - yMin) / cview->height();
-    yMax += MARKER_SIZE * (yMax - yMin) / cview->height();
+    qreal w = cview->width();
+    qreal h = cview->height();
+    if (w > 0 && h > 0) {
+        qreal dx = MARKER_SIZE * (xMax - xMin) / w;
+        qreal dy = MARKER_SIZE * (yMax - yMin) / h;
+        xMin -= dx;
+        xMax += dx;
+        yMin -= dy;
+        yMax += dy;
+    }
     axisX->setRange(xMin, xMax);
     axisY->setRange(yMin, yMax);
 }
@@ -195,6 +201,13 @@ void PlotWidget::updateMaxPoint() {
             data1.emplace_back(p.x(), p.y());
         else
             break;
+    }
+    if (data1.empty()) {
+        maxPoint->append(QPointF(0, 0));
+        maxPoint->setMarkerShape(QScatterSeries::MarkerShapeCircle);
+        maxPoint->setMarkerSize(MARKER_SIZE);
+        maxPoint->setColor(Qt::red);
+        return;
     }
     auto line1 = math::DiscreteCurve<qreal>(data1);
 
